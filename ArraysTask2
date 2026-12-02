@@ -1,1 +1,43 @@
+/*Lumumba Mercyline Afwande
+CT101/G/28529/25
+A 2D array to store room occupancy data and display occupied and vacant rooms per floor
+*/
 
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main() {
+    int occupancy[5][10];
+    int occupied, vacant;
+
+    srand(time(0));
+
+    // Generate occupancy data
+    for (int i = 0; i < 5; i++) {
+        for (int j = 0; j < 10; j++) {
+            occupancy[i][j] = rand() % 2;
+        }
+    }
+
+    // Display room occupancy
+    for (int i = 0; i < 5; i++) {
+        occupied = 0;
+        vacant = 0;
+
+        for (int j = 0; j < 10; j++) {
+            if (occupancy[i][j] == 1) {
+                occupied++;
+            } else {
+                vacant++;
+            }
+        }
+
+        cout << "\nFloor " << i + 1;
+        cout << "\nOccupied rooms: " << occupied;
+        cout << "\nVacant rooms: " << vacant << endl;
+    }
+
+    return 0;
+}
