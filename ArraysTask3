@@ -1,0 +1,33 @@
+/*LUMUMBA MERCYLINE AFWANDE
+CT101/G/28529/25
+A C++ code using 3D array to assign random room occupancy and calculate total occupied rooms across all branches
+*/
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main() {
+    int chain[3][5][10];
+    int totalOccupied = 0;
+
+    srand(time(0));
+
+    // Generate occupancy data
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 5; j++) {
+            for (int k = 0; k < 10; k++) {
+                chain[i][j][k] = rand() % 2;
+
+                if (chain[i][j][k] == 1) {
+                    totalOccupied++;
+                }
+            }
+        }
+    }
+
+    cout << "Total occupied rooms across all branches: "
+         << totalOccupied << endl;
+
+    return 0;
+}
