@@ -1,0 +1,49 @@
+/*LUMUMBA MERCYLINE AFWANDE
+CT101/G/28529/25
+A C++ program using constructors and destructors for hotel room booking
+*/
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class RoomBooking {
+private:
+    string guestName;
+    int roomNumber;
+    int daysBooked;
+
+public:
+    // Constructor
+    RoomBooking(string name, int room, int days) {
+        guestName = name;
+        roomNumber = room;
+        daysBooked = days;
+
+        cout << "Room booking confirmed" << endl;
+    }
+
+    // Member function
+    void displayBooking() {
+        cout << "\n--- Hotel Booking Details ---" << endl;
+        cout << "Guest Name: " << guestName << endl;
+        cout << "Room Number: " << roomNumber << endl;
+        cout << "Number of Days: " << daysBooked << endl;
+    }
+
+    // Destructor
+    ~RoomBooking() {
+        cout << "\nBooking ended, room released" << endl;
+    }
+};
+
+// Main function
+int main() {
+
+    RoomBooking booking1("Mercyline", 205, 5);
+
+    booking1.displayBooking();
+
+    return 0;
+}
