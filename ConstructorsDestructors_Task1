@@ -1,0 +1,46 @@
+/*LUMUMBA MERCYLINE AFWANDE 
+CT101/G/28529/25
+A C++ program using constructors and destructors for a bank account system
+*/
+#include <iostream>
+#include <string>
+using namespace std;
+
+class BankAccount {
+private:
+    string accountHolder;
+    int accountNumber;
+    double balance;
+
+public:
+
+    // Constructor
+    BankAccount(string name, int number, double amount) {
+        accountHolder = name;
+        accountNumber = number;
+        balance = amount;
+
+        cout << "Account created successfully!" << endl;
+    }
+
+    void displayDetails() {
+        cout << "\nBANK ACCOUNT DETAILS" << endl;
+        cout << "Account Holder: " << accountHolder << endl;
+        cout << "Account Number: " << accountNumber << endl;
+        cout << "Account Balance: " << balance << endl;
+    }
+
+    // Destructor
+    ~BankAccount() {
+        cout << "\nAccount closed successfully!" << endl;
+    }
+};
+
+int main() {
+
+    BankAccount account1("Mercy", 12345, 5000);
+
+    account1.displayDetails();
+
+    return 0;
+}
