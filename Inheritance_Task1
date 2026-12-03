@@ -1,0 +1,71 @@
+/*LUMUMBA MERCYLINE AFWANDE
+CT101/G/28529/25
+A C++ code using inheritance for school management system
+*/
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Base class
+class Person {
+protected:
+    string name;
+    int age;
+
+public:
+    void inputPerson() {
+        cout << "Enter name: ";
+        getline(cin, name);
+
+        cout << "Enter age: ";
+        cin >> age;
+    }
+
+    void displayPerson() {
+        cout << "Name: " << name << endl;
+        cout << "Age: " << age << endl;
+    }
+};
+
+// Derived class
+class Student : public Person {
+private:
+    string admissionNumber;
+    string studentClass;
+
+public:
+    void inputStudent() {
+        inputPerson();
+
+        cin.ignore();
+
+        cout << "Enter admission number: ";
+        getline(cin, admissionNumber);
+
+        cout << "Enter class: ";
+        getline(cin, studentClass);
+    }
+
+    void displayStudent() {
+        cout << "\n--- Student Details ---" << endl;
+
+        displayPerson();
+
+        cout << "Admission Number: " << admissionNumber << endl;
+        cout << "Class: " << studentClass << endl;
+    }
+};
+
+// Main function
+int main() {
+
+    Student student1;
+
+    student1.inputStudent();
+
+    student1.displayStudent();
+
+    return 0;
+}
